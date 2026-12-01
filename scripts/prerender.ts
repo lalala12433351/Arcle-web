@@ -1,6 +1,8 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
+import { request as httpRequest } from "node:http";
+import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import path from "node:path";
 import { publicPaths } from "../src/content/publicRoutes";
@@ -15,36 +17,119 @@ if (!configured || !hasChrome(configured)) {
     process.env.PUPPETEER_CACHE_DIR = homeCache;
 }
 
-const { default: puppeteer } = await import("puppeteer");
-type Page = Awaited<ReturnType<Awaited<ReturnType<typeof puppeteer.launch>>["newPage"]>>;
-
+const HOST = "127.0.0.1";
 const PORT = 4173;
 const DIST = path.resolve("dist");
-const origin = `http://127.0.0.1:${PORT}`;
+const origin = `http://${HOST}:${PORT}`;
+const READY_TIMEOUT_MS = 90_000;
+const RETRY_MS = 500;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const waitForServer = async () => {
-    for (let attempt = 0; attempt < 60; attempt += 1) {
-        try {
-            const response = await fetch(`${origin}/`);
-            if (response.ok) return;
-        } catch {
-            // Preview is still starting.
-        }
-        await sleep(250);
-    }
-    throw new Error("vite preview did not start");
-};
-
-const startPreview = () =>
-    spawn("npx", ["vite", "preview", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], {
-        stdio: "inherit",
-        cwd: process.cwd(),
+const probe = (hostname: string, port: number) =>
+    new Promise<boolean>((resolve) => {
+        const req = httpRequest(
+            {
+                hostname,
+                port,
+                path: "/",
+                method: "GET",
+                family: hostname === HOST ? 4 : undefined,
+                timeout: 2000,
+                headers: { host: `${hostname}:${port}` },
+            },
+            (response) => {
+                response.resume();
+                resolve(true);
+            },
+        );
+        req.on("error", () => resolve(false));
+        req.on("timeout", () => {
+            req.destroy();
+            resolve(false);
+        });
+        req.end();
     });
 
+const targetsFor = (reportedUrl: string | null) => {
+    const targets = [{ hostname: HOST, port: PORT }];
+    if (!reportedUrl) return targets;
+    try {
+        const url = new URL(reportedUrl);
+        const port = Number(url.port || (url.protocol === "https:" ? 443 : 80));
+        const hostname = url.hostname === "localhost" ? HOST : url.hostname;
+        if (!targets.some((target) => target.hostname === hostname && target.port === port)) {
+            targets.unshift({ hostname, port });
+        }
+    } catch {
+        // Keep polling the address we asked Vite to bind.
+    }
+    return targets;
+};
+
+const waitForServer = async (getReportedUrl: () => string | null, hasExited: () => number | null) => {
+    const deadline = Date.now() + READY_TIMEOUT_MS;
+    while (Date.now() < deadline) {
+        const exitCode = hasExited();
+        if (exitCode !== null) {
+            throw new Error(`vite preview exited before it accepted connections (code ${exitCode})`);
+        }
+        for (const target of targetsFor(getReportedUrl())) {
+            if (await probe(target.hostname, target.port)) {
+                return `http://${target.hostname}:${target.port}`;
+            }
+        }
+        await sleep(RETRY_MS);
+    }
+    const reported = getReportedUrl();
+    throw new Error(
+        `vite preview did not start at ${origin}${reported ? ` (reported ${reported})` : ""}`,
+    );
+};
+
+const viteBin = () => {
+    const require = createRequire(import.meta.url);
+    return path.join(path.dirname(require.resolve("vite/package.json")), "bin", "vite.js");
+};
+
+const startPreview = () => {
+    const child = spawn(
+        process.execPath,
+        [viteBin(), "preview", "--host", HOST, "--port", String(PORT), "--strictPort"],
+        { cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"] },
+    );
+
+    let reportedUrl: string | null = null;
+    let logBuffer = "";
+    let exitCode: number | null = null;
+
+    const capture = (chunk: Buffer, stream: NodeJS.WriteStream) => {
+        const text = chunk.toString();
+        stream.write(text);
+        logBuffer = (logBuffer + text).slice(-800);
+        const match = logBuffer.match(/https?:\/\/(?:127\.0\.0\.1|localhost|\[[:\da-fA-F]+\])(?::\d+)?/);
+        if (match) reportedUrl = match[0];
+    };
+
+    child.stdout?.on("data", (chunk: Buffer) => capture(chunk, process.stdout));
+    child.stderr?.on("data", (chunk: Buffer) => capture(chunk, process.stderr));
+    child.on("exit", (code) => {
+        exitCode = code ?? 1;
+    });
+    child.on("error", (error) => {
+        console.error(error);
+        exitCode = 1;
+    });
+
+    return {
+        child,
+        getReportedUrl: () => reportedUrl,
+        hasExited: () => exitCode,
+    };
+};
+
 const stopPreview = (child: ChildProcess) => {
-    if (!child.killed) child.kill("SIGTERM");
+    if (!child.killed && child.exitCode === null) child.kill("SIGTERM");
 };
 
 const outputFile = (route: string) => {
@@ -52,9 +137,16 @@ const outputFile = (route: string) => {
     return path.join(DIST, route.slice(1), "index.html");
 };
 
-const prerenderRoute = async (page: Page, route: string) => {
-    const url = `${origin}${route}`;
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+const prerenderRoute = async (
+    page: {
+        goto: (url: string, options: { waitUntil: "domcontentloaded"; timeout: number }) => Promise<unknown>;
+        waitForFunction: (fn: () => boolean, options: { timeout: number }) => Promise<unknown>;
+        content: () => Promise<string>;
+    },
+    route: string,
+    base: string,
+) => {
+    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForFunction(() => {
         const root = document.querySelector("#root");
         const heading = root?.querySelector("h1, h2");
@@ -73,9 +165,15 @@ const prerenderRoute = async (page: Page, route: string) => {
 const preview = startPreview();
 
 try {
-    await waitForServer();
-    const browser = await puppeteer.launch({
+    console.log(`Waiting for vite preview at ${origin}`);
+    const base = await waitForServer(preview.getReportedUrl, preview.hasExited);
+    console.log(`vite preview is ready at ${base}`);
+
+    const { default: browserFactory } = await import("puppeteer");
+    const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;
+    const browser = await browserFactory.launch({
         headless: true,
+        executablePath: executablePath || undefined,
         args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
     });
 
@@ -86,18 +184,21 @@ try {
             const type = request.resourceType();
             const url = request.url();
             if (type === "media" || type === "font" || /\.(mp4|webm|mov)(\?|$)/i.test(url)) {
-                request.abort();
+                void request.abort();
                 return;
             }
-            request.continue();
+            void request.continue();
         });
 
         for (const route of publicPaths) {
-            await prerenderRoute(page, route);
+            await prerenderRoute(page, route, base);
         }
     } finally {
         await browser.close();
     }
+} catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    console.error("Prerender skipped. The Vite build in dist is unchanged.");
 } finally {
-    stopPreview(preview);
+    stopPreview(preview.child);
 }

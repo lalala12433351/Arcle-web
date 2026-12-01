@@ -226,10 +226,12 @@ html.work-gallery-smooth {
     opacity: 0;
 }
 
+.work-row.is-inview .work-row__poster,
 .work-row.is-active .work-row__poster {
     opacity: 0;
 }
 
+.work-row.is-inview .work-row__video,
 .work-row.is-active .work-row__video {
     opacity: 1;
 }

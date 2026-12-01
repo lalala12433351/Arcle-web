@@ -58,11 +58,6 @@ const CoverVideo = ({ src, poster, label, playing, objectPosition }: CoverVideoP
         }
 
         video.pause();
-        try {
-            video.currentTime = 0.05;
-        } catch {
-            // Ignore seek errors while resetting the still frame.
-        }
     }, [playing]);
 
     return (
@@ -98,6 +93,7 @@ const resetTilt = (event: ReactPointerEvent<HTMLElement>) => {
 
 const ProjectHeroVideo = () => {
     const [activeSlug, setActiveSlug] = useState<string | null>(null);
+    const [visibleSlugs, setVisibleSlugs] = useState<ReadonlySet<string>>(() => new Set());
     const sectionRef = useRef<HTMLElement>(null);
 
     useLayoutEffect(() => {
@@ -252,17 +248,32 @@ const ProjectHeroVideo = () => {
 
     useEffect(() => {
         const section = sectionRef.current;
-        if (!section || !window.matchMedia("(hover: none)").matches) return;
+        if (!section) return;
 
         const observer = new IntersectionObserver(
             (entries) => {
-                entries.forEach((entry) => {
-                    const slug = (entry.target as HTMLElement).dataset.slug ?? null;
-                    if (entry.isIntersecting) setActiveSlug(slug);
-                    else setActiveSlug((current) => (current === slug ? null : current));
+                setVisibleSlugs((current) => {
+                    const next = new Set(current);
+                    let changed = false;
+
+                    entries.forEach((entry) => {
+                        const slug = (entry.target as HTMLElement).dataset.slug;
+                        if (!slug) return;
+
+                        if (entry.isIntersecting) {
+                            if (!next.has(slug)) {
+                                next.add(slug);
+                                changed = true;
+                            }
+                        } else if (next.delete(slug)) {
+                            changed = true;
+                        }
+                    });
+
+                    return changed ? next : current;
                 });
             },
-            { rootMargin: "-35% 0px -35% 0px" }
+            { threshold: 0.25 }
         );
 
         section.querySelectorAll(".work-row").forEach((row) => observer.observe(row));
@@ -301,13 +312,14 @@ const ProjectHeroVideo = () => {
             <div className="work-gallery__list">
                 {works.map((work, index) => {
                     const isActive = activeSlug === work.slug;
+                    const isInView = visibleSlugs.has(work.slug);
                     const href = `/project/${work.slug}`;
 
                     return (
                         <article
                             key={work.slug}
                             data-slug={work.slug}
-                            className={`work-row${index % 2 ? " is-reversed" : ""}${isActive ? " is-active" : ""}`}
+                            className={`work-row${index % 2 ? " is-reversed" : ""}${isActive ? " is-active" : ""}${isInView ? " is-inview" : ""}`}
                             onPointerEnter={(event) => {
                                 if (event.pointerType === "mouse") setActiveSlug(work.slug);
                             }}
@@ -339,7 +351,7 @@ const ProjectHeroVideo = () => {
                                                 src={work.cover}
                                                 poster={work.poster}
                                                 label={work.name}
-                                                playing={isActive}
+                                                playing={isInView}
                                                 objectPosition={work.coverPosition}
                                             />
                                         </span>

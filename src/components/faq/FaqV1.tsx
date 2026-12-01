@@ -16,7 +16,7 @@ const FaqV1 = ({ sectionClass, hasTitle }: DataType) => {
                         <div className="row">
                             <div className="col-lg-8 offset-lg-2">
                                 <div className="site-heading text-center">
-                                    <h4 className="sub-title">FAQs</h4>
+                                    <p className="sub-title">FAQs</p>
                                     <h2 className="title">Questions, Answered</h2>
                                 </div>
                             </div>

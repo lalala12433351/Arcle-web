@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import LayoutV1 from "../../components/layouts/LayoutV1";
 import ParallaxHeroImagesDemo from "../../components/parallax-hero-images-demo";
 import ServiceCanvas from "../../components/services/page/ServiceCanvas";
@@ -22,10 +22,11 @@ const ServicesPage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>Services | Arcle</title>
-                <meta name="description" content="Performance marketing, SEO, social, websites, apps and creative from one Arcle team in Bangalore." />
-            </Helmet>
+            <Seo
+                title="Services | Arcle"
+                description="Performance marketing, SEO, social, websites, apps and creative from one Arcle team in Bangalore."
+                path="/services"
+            />
 
             <LayoutV1>
                 <div className="services-page" ref={rootRef}>

@@ -288,6 +288,7 @@ const ProjectWorkDetail = ({ work }: ProjectWorkDetailProps) => {
     // #endregion
     const isDesignArc = work.slug === "design-arc-interiors";
     const isKite = work.slug === "kite-aviation-institute";
+    const isDirectKeys = work.slug === "direct-keys";
     const designArcGalleryRef = useRef<HTMLDivElement>(null);
     const miraiPosters = isMirai ? gallery.filter((item) => item.type === "image") : [];
     const galleryItems = isMirai
@@ -416,7 +417,7 @@ const ProjectWorkDetail = ({ work }: ProjectWorkDetailProps) => {
                     <div className="work-detail__design-arc-media">
                         <div className="work-detail__design-arc-previews">
                             <DesignArcPreviewVideo
-                                src="/assets/client/design-arc-interiors/linkedin-office.mp4"
+                                src="/assets/client/design-arc-interiors/linkedin-office.mp4?v=2"
                                 poster="/assets/client/design-arc-interiors/linkedin-office-poster.jpg"
                                 label="Design Arc Interiors office walkthrough"
                             />
@@ -437,7 +438,7 @@ const ProjectWorkDetail = ({ work }: ProjectWorkDetailProps) => {
 
             {mediaRows.length > 0 && (
                 <div
-                    className={`work-detail__gallery${isMirai ? " work-detail__gallery--mirai-videos" : ""}`}
+                    className={`work-detail__gallery${isMirai ? " work-detail__gallery--mirai-videos" : ""}${isDirectKeys ? " work-detail__gallery--direct-keys" : ""}`}
                     aria-label="Project media"
                 >
                     {mediaRows.map((row, rowIndex) => (

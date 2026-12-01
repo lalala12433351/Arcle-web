@@ -3,7 +3,7 @@ import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import LayoutV1 from "../../components/layouts/LayoutV1";
 import ServiceDetailsContent from "../../components/services/ServiceDetailsContent";
 import ServicesV1Data from "../../../src/assets/jsonData/services/ServicesV1Data.json"
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import ThemeDark from "../../components/switcher/ThemeDark";
 import { services as serviceCatalog } from "../../content/arcleHome";
 import { isFocusService, serviceSlug } from "../../content/serviceSlug";
@@ -29,9 +29,11 @@ const ServiceDetailsPage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>{data ? `${data.title} | Arcle` : "Services | Arcle"}</title>
-            </Helmet>
+            <Seo
+                title={data ? `${data.title} | Arcle` : "Services | Arcle"}
+                description={fromCatalog?.summary || data?.text || "Digital marketing services from Arcle in Bangalore."}
+                path={slug ? `/services/${slugKey}` : "/services"}
+            />
 
             <LayoutV1>
                 <Breadcrumb title={data?.title || "Services"} breadCrumb="Services" />

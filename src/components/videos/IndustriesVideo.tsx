@@ -9,9 +9,9 @@ const videoStyle: CSSProperties = {
 };
 
 const sideVideos = [
-    { src: "/assets/client/kite-aviation/kite-reel-2.mp4", poster: "/assets/client/kite-aviation/kite-aviation-poster.jpg", label: "", ratio: 9 / 16, aspect: "9 / 16", position: "center" },
+    { src: "/assets/client/kite-aviation/kite-reel-2.mp4?v=2", poster: "/assets/client/kite-aviation/kite-aviation-poster.jpg", label: "", ratio: 9 / 16, aspect: "9 / 16", position: "center" },
     // Width share matches each frame so both films share one height and the titles line up.
-    { src: "/assets/client/mirai/mirai.mp4", poster: "/assets/client/mirai/mirai-poster.jpg", label: "", ratio: 9 / 16, aspect: "9 / 16", position: "center" },
+    { src: "/assets/client/mirai/mirai.mp4?v=2", poster: "/assets/client/mirai/mirai-poster.jpg", label: "", ratio: 9 / 16, aspect: "9 / 16", position: "center" },
 ];
 
 const brandPosters = [
@@ -58,7 +58,7 @@ const IndustriesVideo = () => {
         <div className="default-padding-top industries-block">
             <h2 className="title industries-lead">End-to-End Solutions</h2>
             <div className="industries-hero">
-                <LazyVideo src="/assets/client/direct-keys/moneyview.mp4" poster="/assets/client/direct-keys/moneyview-poster.jpg" />
+                <LazyVideo src="/assets/client/direct-keys/moneyview.mp4?v=2" poster="/assets/client/direct-keys/moneyview-poster.jpg" />
             </div>
 
             <div className="industries-side">

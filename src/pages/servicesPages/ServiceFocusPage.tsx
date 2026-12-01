@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import { Link, Navigate, useParams } from "react-router-dom";
 import LayoutV1 from "../../components/layouts/LayoutV1";
 import DevelopmentStudio from "../../components/services/DevelopmentStudio";
@@ -13,10 +12,6 @@ const ServiceFocusPage = () => {
     const service = isFocusService(slug) ? focusServices[slug] : null;
     const pageTitle = service ? `${service.title} | Arcle` : "Services | Arcle";
 
-    useEffect(() => {
-        document.title = pageTitle;
-    }, [pageTitle]);
-
     if (!service) {
         return <Navigate to="/services" replace />;
     }
@@ -27,10 +22,7 @@ const ServiceFocusPage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>{pageTitle}</title>
-                <meta name="description" content={service.summary} />
-            </Helmet>
+            <Seo title={pageTitle} description={service.summary} path={`/services/${service.key}`} />
 
             <LayoutV1>
                 <article className={`svc-focus${service.key === "development" ? " svc-focus--studio" : ""}`}>

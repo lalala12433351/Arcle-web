@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import LayoutV1 from "../../components/layouts/LayoutV1";
 import ThemeDark from "../../components/switcher/ThemeDark";
@@ -7,16 +7,14 @@ interface LegalPageProps {
     title: string;
     description: string;
     breadCrumb: string;
+    path: string;
     children: React.ReactNode;
 }
 
-const LegalPage = ({ title, description, breadCrumb, children }: LegalPageProps) => {
+const LegalPage = ({ title, description, breadCrumb, path, children }: LegalPageProps) => {
     return (
         <>
-            <Helmet>
-                <title>{title} | Arcle</title>
-                <meta name="description" content={description} />
-            </Helmet>
+            <Seo title={`${title} | Arcle`} description={description} path={path} />
             <LayoutV1>
                 <Breadcrumb title={title} breadCrumb={breadCrumb} />
                 <div className="default-padding-bottom">
@@ -38,6 +36,7 @@ export const PrivacyPage = () => (
     <LegalPage
         title="Privacy Policy"
         breadCrumb="Privacy"
+        path="/privacy"
         description="How Arcle Technologies LLP handles information shared through this website."
     >
         <p>Arcle Technologies LLP (“Arcle”, “we”) operates this website from Bangalore, India. This page explains what we collect when you use the site and how to reach us about it.</p>
@@ -58,6 +57,7 @@ export const TermsPage = () => (
     <LegalPage
         title="Terms of Use"
         breadCrumb="Terms"
+        path="/terms"
         description="Terms for using the Arcle Technologies LLP website."
     >
         <p>This website is published by Arcle Technologies LLP. By using it you agree to these terms.</p>

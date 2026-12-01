@@ -1,5 +1,7 @@
 import { lazy, Suspense } from "react";
+import { Helmet } from "react-helmet-async";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { isPublicPath } from "./content/publicRoutes";
 import { PageOpenView } from "./components/utilities/PageOpen";
 import CursorEffect from "./components/animation/CursorEffect";
 import Home1 from "./pages/homePages/Home1";
@@ -105,6 +107,11 @@ const Routers = () => {
 
     return (
         <>
+            {!isPublicPath(pathname) && (
+                <Helmet>
+                    <meta name="robots" content="noindex, nofollow" />
+                </Helmet>
+            )}
             <CursorEffect />
             <Suspense fallback={<div className="arcle-route-fallback" role="status" aria-label="Loading page" />}>
             <PageOpenView key={pathname}>

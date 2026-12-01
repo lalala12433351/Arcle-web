@@ -1,4 +1,5 @@
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
+import { arcleFaqs } from "../../content/arcleHome";
 import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import DarkClass from "../../components/classes/DarkClass";
 import QuickContact from "../../components/contact/QuickContact";
@@ -9,9 +10,19 @@ import ThemeDark from "../../components/switcher/ThemeDark";
 const FaqPage = () => {
     return (
         <>
-            <Helmet>
-                <title>FAQ | Arcle</title>
-            </Helmet>
+            <Seo
+                title="FAQ | Arcle"
+                description="Answers on what Arcle does, where the Bangalore studio works, who owns the accounts, and how engagements run after setup."
+                path="/faq"
+                jsonLd={{
+                    "@type": "FAQPage",
+                    mainEntity: arcleFaqs.map((item) => ({
+                        "@type": "Question",
+                        name: item.question,
+                        acceptedAnswer: { "@type": "Answer", text: item.answer },
+                    })),
+                }}
+            />
 
             <LayoutV1>
                 <Breadcrumb title="Frequently Asked Questions" breadCrumb="FAQ" />

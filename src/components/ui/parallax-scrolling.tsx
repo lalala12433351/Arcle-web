@@ -131,6 +131,7 @@ export function ParallaxComponent({
                     className={index === lines.length - 1 ? 'parallax__title-line parallax__title-line--accent' : 'parallax__title-line'}
                   >
                     {line}
+                    {index < lines.length - 1 ? <span className="seo-word-gap"> </span> : null}
                   </span>
                 ))}
               </h1>

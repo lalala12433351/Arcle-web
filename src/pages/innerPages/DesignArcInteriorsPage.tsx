@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -106,13 +106,11 @@ const DesignArcInteriorsPage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>Design Arc Interiors | Arcle</title>
-                <meta name="description" content="Explore our premium interior design solutions for modern office spaces." />
-                <meta property="og:title" content="Design Arc Interiors | Arcle" />
-                <meta property="og:description" content="Explore our premium interior design solutions for modern office spaces." />
-                <meta property="og:type" content="website" />
-            </Helmet>
+            <Seo
+                title="Design Arc Interiors | Arcle"
+                description="Design Arc Interiors is a Bangalore commercial interior studio. Arcle built its search presence, website and lead generation."
+                path="/design-arc-interiors"
+            />
 
             <div className="smooth-scroll-container">
                 <HeaderV1 />
@@ -147,7 +145,7 @@ const DesignArcInteriorsPage = () => {
                             aria-label="Design Arc Interiors office walkthrough"
                         >
                             <source
-                                src="/assets/client/design-arc-interiors/linkedin-office.mp4"
+                                src="/assets/client/design-arc-interiors/linkedin-office.mp4?v=2"
                                 type="video/mp4"
                             />
                         </video>

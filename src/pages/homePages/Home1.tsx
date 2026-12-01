@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import AboutV7 from "../../components/about/AboutV7";
 import FaqV1 from "../../components/faq/FaqV1";
 import menuItems from "../../components/infinite-menu/menuItems";
@@ -85,7 +85,6 @@ import ClientRoster from "../../components/clients/ClientRoster";
 import { arcleFaqs, arcleMeta } from "../../content/arcleHome";
 
 const faqSchema = {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: arcleFaqs.map((item) => ({
         "@type": "Question",
@@ -98,26 +97,14 @@ const faqSchema = {
 };
 
 const Home1 = () => {
-    useEffect(() => {
-        const script = document.createElement("script");
-        script.type = "application/ld+json";
-        script.id = "arcle-faq-schema";
-        script.text = JSON.stringify(faqSchema);
-        document.head.appendChild(script);
-        return () => {
-            script.remove();
-        };
-    }, []);
-
     return (
         <>
-            <Helmet>
-                <title>{arcleMeta.title}</title>
-                <meta name="description" content={arcleMeta.description} />
-                <meta property="og:title" content={arcleMeta.title} />
-                <meta property="og:description" content={arcleMeta.description} />
-                <meta property="og:type" content="website" />
-            </Helmet>
+            <Seo
+                title={arcleMeta.title}
+                description={arcleMeta.description}
+                path="/"
+                jsonLd={faqSchema}
+            />
 
             <div className="smooth-scroll-container">
                 <HeaderV1 onDarkHero />

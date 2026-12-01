@@ -154,6 +154,21 @@
     box-sizing: border-box;
 }
 
+.work-detail__gallery--direct-keys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vw, 28px);
+    padding: clamp(16px, 2.2vw, 28px);
+}
+
+.work-detail__gallery--direct-keys .work-detail__media--full,
+.work-detail__gallery--direct-keys .work-detail__media--full.work-detail__media--framed {
+    width: 80vw;
+    max-width: 100%;
+    height: auto;
+    justify-self: center;
+    aspect-ratio: 1024 / 683;
+}
+
 /* Mirai: two reels side-by-side, ~15% larger than the default reel frame */
 .work-detail__gallery--mirai-videos {
     display: flex;
@@ -215,6 +230,10 @@
 .work-detail__gallery .work-detail__media--solo {
     aspect-ratio: auto;
     height: min(58vh, 560px);
+}
+
+.work-detail__gallery--direct-keys .work-detail__media--portrait:nth-child(-n + 2) {
+    height: min(78vh, 820px);
 }
 
 .work-detail__gallery .work-detail__media--tall {
@@ -577,7 +596,9 @@
 
     .work-detail__gallery .work-detail__media--portrait,
     .work-detail__gallery .work-detail__media--solo,
-    .work-detail__gallery .work-detail__media--tall {
+    .work-detail__gallery .work-detail__media--tall,
+    .work-detail__gallery--direct-keys .work-detail__media--portrait,
+    .work-detail__gallery--direct-keys .work-detail__media--portrait:nth-child(-n + 2) {
         height: auto;
         aspect-ratio: 9 / 16;
     }

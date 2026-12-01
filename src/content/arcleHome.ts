@@ -400,46 +400,46 @@ export const auditItems = [
 export const arcleFaqs = [
     {
         question: "What does a digital marketing agency in India do?",
-        answer: "We help businesses generate leads and sales through SEO, paid ads, social media, content and digital experiences. Arcle brings these capabilities together under one team.",
+        answer: "Arcle helps businesses generate leads and sales through SEO, paid ads, social media, content and digital experiences. The company was founded in Bangalore in 2026, and marketing, design and technology sit with one team.",
     },
     {
         question: "How much does digital marketing cost in India?",
-        answer: "Pricing depends on your goals and requirements. Arcle provides customised, transparent plans with no hidden costs.",
+        answer: "Arcle does not publish a rate card. You get a clear agency fee for the work, and advertising budgets are paid directly to platforms such as Google and Meta, separate from that fee.",
     },
     {
         question: "How long does digital marketing take to work?",
-        answer: "Paid campaigns can deliver results quickly, while SEO takes longer. We focus on both immediate opportunities and sustainable growth.",
+        answer: "Paid campaigns can produce enquiries after launch. SEO takes longer, because it builds as pages are indexed. After the initial setup, engagements can run month to month.",
     },
     {
         question: "Do you work with startups?",
-        answer: "Yes. Arcle works with startups, small businesses and established brands with plans built around their goals and budget.",
+        answer: "Yes. Arcle works with startups, small businesses and established brands. Plans are built around the goal and the budget.",
     },
     {
         question: "Is Arcle a digital marketing agency or a technology company?",
-        answer: "Both. Arcle combines marketing, design and technology under one team.",
+        answer: "Both. Arcle Technologies LLP combines marketing, design and technology under one team in Bangalore.",
     },
     {
         question: "Do you work outside Bangalore?",
-        answer: "Yes. We serve businesses across India and international markets from our Bangalore headquarters.",
+        answer: "Yes. The studio is in HSR Layout, Bangalore, and we serve businesses across India and in international markets from there.",
     },
     {
         question: "Will I own my website and advertising accounts?",
-        answer: "Yes. Your website, ad accounts, content and data remain yours.",
+        answer: "Yes. Your domain, website, advertising accounts, content, data and other digital assets remain yours.",
     },
     {
         question: "Do I need Google or Meta Ads?",
-        answer: "Not always. We recommend the channels that best suit your goals, budget and audience.",
+        answer: "Not always. We recommend the channels that suit the goal, the budget and the audience. Advertising budgets, when you use them, are paid to the platforms.",
     },
     {
         question: "Do you provide monthly reports?",
-        answer: "Yes. Our reports focus on leads, conversions, traffic and business results.",
+        answer: "Yes. Reports cover leads, conversions, traffic, customer acquisition cost and return on ad spend.",
     },
     {
         question: "Do I need a new website?",
-        answer: "Not necessarily. We first assess your existing website and recommend changes where they can improve results.",
+        answer: "Not necessarily. We assess the current website first and recommend changes only where they improve enquiries or sales.",
     },
     {
         question: "Do you sign long-term contracts?",
-        answer: "No long-term lock-ins after the initial setup. We aim to retain clients through results and value.",
+        answer: "No long-term lock-in after the initial setup. Engagements can run month to month. We aim to keep clients through results.",
     },
 ];

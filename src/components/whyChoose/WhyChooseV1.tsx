@@ -26,8 +26,11 @@ const WhyChooseV1 = ({ sectionClass }: DataType) => {
                                 <div className="choose-us-style-one why-arcle-statement">
                                     <h2 className="why-arcle-statement__title">
                                         <ShinyText text="Built" className="why-arcle-statement__wide" {...baseShine} />
+                                        <span className="seo-word-gap"> </span>
                                         <ShinyText text="Around" className="why-arcle-statement__wide" {...baseShine} />
+                                        <span className="seo-word-gap"> </span>
                                         <ShinyText text="Business" className="why-arcle-statement__wide" {...baseShine} />
+                                        <span className="seo-word-gap"> </span>
                                         <ShinyText text="Results" {...blueShine} />
                                     </h2>
                                 </div>

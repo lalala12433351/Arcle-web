@@ -31,7 +31,6 @@ const GrowthTogetherVideo = () => {
 
             if (reduced) {
                 gsap.set(frame, { scale: 1, rotateX: 8, rotateY: -10 });
-                play();
                 return;
             }
 
@@ -53,10 +52,18 @@ const GrowthTogetherVideo = () => {
             );
         }, frame);
 
+        const GROWTH_VIDEO = "/assets/video/growth-together.mp4?v=4";
         const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) play();
-            else video.pause();
-        }, { threshold: 0.2 });
+            if (entry.isIntersecting) {
+                if (!video.dataset.loaded) {
+                    video.dataset.loaded = "true";
+                    video.src = GROWTH_VIDEO;
+                }
+                play();
+            } else {
+                video.pause();
+            }
+        }, { rootMargin: "300px 0px", threshold: 0.2 });
         observer.observe(frame);
 
         return () => {
@@ -72,7 +79,7 @@ const GrowthTogetherVideo = () => {
                     <div className="row">
                         <div className="col-xl-6 offset-xl-3 col-lg-8 offset-lg-2 text-center">
                             <div className="site-heading">
-                                <h4 className="sub-title">Your Growth Stack</h4>
+                                <p className="sub-title">Your Growth Stack</p>
                             </div>
                         </div>
                     </div>
@@ -87,12 +94,10 @@ const GrowthTogetherVideo = () => {
                         <div className="growth-video__screen">
                             <video
                                 ref={videoRef}
-                                src="/assets/video/growth-together.mp4?v=3"
                                 muted
                                 loop
                                 playsInline
-                                autoPlay
-                                preload="auto"
+                                preload="none"
                                 aria-label="Everything working together"
                             />
                         </div>

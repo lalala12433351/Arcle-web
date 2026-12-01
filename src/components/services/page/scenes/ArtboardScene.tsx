@@ -38,7 +38,7 @@ const VideoBoard = ({ visible }: { visible: boolean }) => {
         <div className="board-video">
             <video
                 ref={videoRef}
-                src="/assets/client/direct-keys/moneyview.mp4"
+                src="/assets/client/direct-keys/moneyview.mp4?v=2"
                 poster="/assets/client/direct-keys/moneyview-poster.jpg"
                 preload="none"
                 playsInline

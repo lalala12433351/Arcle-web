@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import AboutV6 from "../../components/about/AboutV6";
 import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import LayoutV1 from "../../components/layouts/LayoutV1";
@@ -10,10 +10,11 @@ import WhyChooseV1 from "../../components/whyChoose/WhyChooseV1";
 const AboutUsPage = () => {
     return (
         <>
-            <Helmet>
-                <title>About Arcle | Digital Marketing Agency in Bangalore</title>
-                <meta name="description" content="Arcle Technologies LLP is a digital marketing and technology company in Bangalore. One team for strategy, creative, search, ads and product." />
-            </Helmet>
+            <Seo
+                title="About Arcle | Digital Marketing Agency in Bangalore"
+                description="Arcle Technologies LLP is a digital marketing and technology company in Bangalore. One team for strategy, creative, search, ads and product."
+                path="/about-us"
+            />
 
             <LayoutV1>
                 <Breadcrumb title="About Arcle" breadCrumb="About" />

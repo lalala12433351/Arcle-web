@@ -48,12 +48,6 @@ const HeaderV1 = ({ onDarkHero = false }: HeaderV1Props) => {
                     <div className="arcle-samara-nav__desktop">
                         <SamaraMenuPill />
                     </div>
-
-                    <div className="arcle-samara-nav__actions">
-                        <Link className="arcle-samara-nav__cta" to="/contact-us">
-                            Get started
-                        </Link>
-                    </div>
                 </div>
 
                 {/* Mobile drawer — keeps existing sidenav behaviour */}
@@ -76,13 +70,6 @@ const HeaderV1 = ({ onDarkHero = false }: HeaderV1Props) => {
                         <i className="fa fa-times" />
                     </button>
                     <MainMenu toggleSubMenu={toggleSubMenu} navbarPlacement="navbar-center" />
-                    <Link
-                        className="arcle-samara-nav__cta arcle-samara-nav__cta--mobile"
-                        to="/contact-us"
-                        onClick={closeMenu}
-                    >
-                        Get started
-                    </Link>
                 </div>
 
                 <div

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "../../components/seo/Seo";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import FooterV1 from "../../components/footer/FooterV1";
@@ -38,10 +38,7 @@ const PerformanceMarketingPage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>{perfMeta.title}</title>
-                <meta name="description" content={perfMeta.description} />
-            </Helmet>
+            <Seo title={perfMeta.title} description={perfMeta.description} path="/services/performance-marketing" />
 
             <div className="smooth-scroll-container pm">
                 <HeaderV1 onDarkHero />

@@ -1,6 +1,6 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { request as httpRequest } from "node:http";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
@@ -137,6 +137,19 @@ const outputFile = (route: string) => {
     return path.join(DIST, route.slice(1), "index.html");
 };
 
+const publishShells = async () => {
+    const shellPath = path.join(DIST, "index.html");
+    if (!existsSync(shellPath)) return;
+    const shell = await readFile(shellPath);
+    for (const route of publicPaths) {
+        if (route === "/") continue;
+        const file = outputFile(route);
+        await mkdir(path.dirname(file), { recursive: true });
+        await writeFile(file, shell);
+    }
+    console.log(`Published ${publicPaths.length - 1} route shells`);
+};
+
 const prerenderRoute = async (
     page: {
         goto: (url: string, options: { waitUntil: "domcontentloaded"; timeout: number }) => Promise<unknown>;
@@ -161,6 +174,8 @@ const prerenderRoute = async (
     await writeFile(file, html);
     console.log(`Prerendered ${route}`);
 };
+
+await publishShells();
 
 const preview = startPreview();
 

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "@/router";
 
 const PageReadyContext = createContext<() => (() => void) | void>(() => {});
@@ -7,35 +7,36 @@ const prefersReducedMotion = () =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Holds the cover until the routed page has actually mounted.
- * Home is eager, so it used to animate immediately; lazy pages
- * finished the animation on an empty fallback and then popped in.
+ * Covers route changes only. The first paint stays visible so a
+ * stalled animation cannot leave the page blank.
  */
 const PageOpen = ({ children }: { children: ReactNode }) => {
     const { pathname } = useLocation();
-    const [covered, setCovered] = useState(true);
+    const [covered, setCovered] = useState(false);
+    const firstPath = useRef(true);
 
     useLayoutEffect(() => {
-        if (prefersReducedMotion()) {
-            setCovered(false);
+        if (firstPath.current) {
+            firstPath.current = false;
             return;
         }
-        setCovered(true);
-    }, [pathname]);
+        if (prefersReducedMotion()) return;
 
-    const ready = useCallback(() => {
-        if (prefersReducedMotion()) {
-            setCovered(false);
-            return;
-        }
+        setCovered(true);
         let frame = 0;
         const reveal = requestAnimationFrame(() => {
             frame = requestAnimationFrame(() => setCovered(false));
         });
+        const fallback = window.setTimeout(() => setCovered(false), 900);
         return () => {
             cancelAnimationFrame(reveal);
             cancelAnimationFrame(frame);
+            window.clearTimeout(fallback);
         };
+    }, [pathname]);
+
+    const ready = useCallback(() => {
+        setCovered(false);
     }, []);
 
     return (

@@ -224,18 +224,10 @@ a.services-style-one-item {
   min-height: 40vh;
 }
 
-/* Page open: content settles in while a curtain lifts off the viewport. */
+/* Page open: the curtain covers route changes. Content itself stays visible,
+   so a stalled animation cannot leave the page blank. */
 .page-open-view {
-  animation: page-open-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes page-open-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  opacity: 1;
 }
 
 .page-open-curtain {
@@ -261,10 +253,6 @@ body.bg-dark .page-open-curtain {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-open-view {
-    animation: none;
-  }
-
   .page-open-curtain {
     display: none;
   }

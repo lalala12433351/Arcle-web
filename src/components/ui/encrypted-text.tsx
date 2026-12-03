@@ -57,9 +57,9 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
   const [revealed, setRevealed] = useState(false);
-  const scrambleCharsRef = useRef<string[]>(
-    text ? generateGibberishPreservingSpaces(text, charset).split("") : [],
-  );
+  // Stay null until the effect runs so the first server and client
+  // render show the same characters. Random text here reloads the page.
+  const scrambleCharsRef = useRef<string[] | null>(null);
 
   useEffect(() => {
     if (!isInView || !text) return;
@@ -143,11 +143,9 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
       role="text"
     >
       {text.split("").map((char, index) => {
-        const displayChar = revealed
-          ? char
-          : char === " "
-            ? " "
-            : (scrambleCharsRef.current[index] ?? generateRandomCharacter(charset));
+        const scrambled = scrambleCharsRef.current?.[index];
+        const displayChar =
+          revealed || scrambled == null || char === " " ? char : scrambled;
 
         return (
           <span

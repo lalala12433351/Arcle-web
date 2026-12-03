@@ -67,6 +67,8 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
     if (!root) return;
 
     scrambleCharsRef.current = generateGibberishPreservingSpaces(text, charset).split("");
+    const chars = scrambleCharsRef.current;
+    if (!chars) return;
     setRevealed(false);
 
     const encryptedClass = cn(encryptedClassName);
@@ -83,7 +85,7 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
         if (!node) continue;
         const ch = text[index];
         const isRevealed = index < count;
-        const display = isRevealed || ch === " " ? ch : scrambleCharsRef.current[index];
+        const display = isRevealed || ch === " " ? ch : chars[index];
         if (node.textContent !== display) node.textContent = display;
         const nextClass = isRevealed ? revealedClass : encryptedClass;
         if (node.className !== nextClass) node.className = nextClass;
@@ -105,7 +107,7 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
         const timeSinceLastFlip = now - lastFlip;
         if (timeSinceLastFlip >= Math.max(0, flipDelayMs)) {
           for (let index = currentRevealCount; index < text.length; index += 1) {
-            scrambleCharsRef.current[index] =
+            chars[index] =
               text[index] === " " ? " " : generateRandomCharacter(charset);
           }
           lastFlip = now;

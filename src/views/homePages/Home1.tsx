@@ -117,7 +117,6 @@ const Home1 = () => {
                 <HeaderV1 onDarkHero />
                 <div className="home-flow">
                     <ParallaxComponent
-                        eyebrow="AI-powered digital marketing — India"
                         title={arcleMeta.headline}
                         body={arcleMeta.heroParagraphs[0]}
                         primaryCta={{ label: "Start a project", href: "/contact-us" }}

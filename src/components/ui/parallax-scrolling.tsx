@@ -54,7 +54,7 @@ function CtaLink({ cta, className, children }: { cta: ParallaxCta; className: st
 }
 
 export function ParallaxComponent({
-  eyebrow = 'AI-powered digital marketing — India',
+  eyebrow = '',
   title = 'Build your\nbrand',
   body = 'Arcle turns ads, SEO, social, websites and apps into one engine for leads, customers and revenue.',
   primaryCta = { label: 'Start a project', href: '/contact-us' },

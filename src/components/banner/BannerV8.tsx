@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import SplitText from "../animation/SplitText.jsx"
 import HowItWorks from "../../../how-it-works/HowItWorks.jsx";
 import Counter from "../counter/Counter";

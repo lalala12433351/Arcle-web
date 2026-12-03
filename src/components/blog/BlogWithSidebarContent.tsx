@@ -9,7 +9,7 @@ import TagsWidget from '../widgets/TagsWidget';
 import SingleBlogStandard from './SingleBlogStandard';
 import { useEffect, useState } from 'react';
 import Pagination from 'react-paginate';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from '@/router';
 
 interface DataType {
     sectionClass?: string;

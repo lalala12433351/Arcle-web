@@ -1,12 +1,12 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import MainMenu from "./MainMenu";
 import SamaraMenuPill from "./SamaraMenuPill";
-import logo from "/assets/img/logo.png";
-import logoLight from "/assets/img/logo-light.png";
 import useSidebarMenu from "../../hooks/useSidebarMenu";
 import useSubMenuToggle from "../../hooks/useSubMenuToggle";
 import useStickyMenu from "../../hooks/useStickyMenu";
 
+const logo = "/assets/img/logo.png";
+const logoLight = "/assets/img/logo-light.png";
 interface HeaderV1Props {
     /** White logo while the bar sits over a dark hero; normal logo once sticky. */
     onDarkHero?: boolean;

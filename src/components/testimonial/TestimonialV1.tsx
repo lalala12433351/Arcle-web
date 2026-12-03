@@ -2,8 +2,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Keyboard, Navigation } from 'swiper/modules';
 import TestimonialV1Data from '../../../src/assets/jsonData/testimonial/TestimonialV1Data.json';
 import SingleTestimonialV1 from './SingleTestimonialV1';
-import shape3 from "/assets/img/shape/3.png";
 
+const shape3 = "/assets/img/shape/3.png";
 const TestimonialV1 = () => {
     return (
         <>

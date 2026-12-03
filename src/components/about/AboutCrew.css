@@ -13,6 +13,7 @@
 
     position: relative;
     z-index: 2;
+    overflow-x: clip;
     padding: clamp(72px, 9vw, 120px) 0;
     color: #04000b;
     background: #ffffff;
@@ -114,10 +115,12 @@
     justify-content: center;
     gap: clamp(16px, 1.8vw, 24px);
     width: 100%;
+    max-width: 100%;
     margin: 0;
     padding: 0 0 8px;
     list-style: none;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     scrollbar-width: none;

@@ -1,6 +1,6 @@
 import Animate from '../animation/Animate';
-import thumb3 from '/assets/img/thumb/3.jpg';
 
+const thumb3 = "/assets/img/thumb/3.jpg";
 interface DataType {
     sectionClass?: string
 }

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import SplitTextV2 from "../animation/SplitTextV2.jsx"
 import useScrollAnimation from "../../hooks/useScrollAnimation";
 

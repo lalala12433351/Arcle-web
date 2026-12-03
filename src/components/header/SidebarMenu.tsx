@@ -1,10 +1,9 @@
-import { Link } from "react-router-dom";
-import logoLight from "/assets/img/logo-light.png"
-import MainMenuV2 from './MainMenuV2';
+import { Link } from "@/router";
 import SocialShareV3 from '../social/SocialShareV3';
 import HeaderNewsLetter from './HeaderNewsLetter';
 import useSubMenuToggleV2 from "../../hooks/useSubMenuToggleV2";
 
+const logoLight = "/assets/img/logo-light.png";import MainMenuV2 from './MainMenuV2';
 interface DataType {
     openMenu?: () => void;
     isInfoOpen?: boolean;

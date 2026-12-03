@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
 const ProjectIdeaV1 = ({ showLabel = true }: { showLabel?: boolean }) => {
     return (

@@ -33,16 +33,22 @@ const LazyVideo = ({ src, poster, position = "center" }: { src: string; poster?:
             if (pending) pending.catch(() => {});
         };
 
+        const compactQuery = window.matchMedia("(max-width: 1023px)");
+        const shouldPlay = (entry: IntersectionObserverEntry) => {
+            if (!entry.isIntersecting) return false;
+            if (!compactQuery.matches) return true;
+            return entry.intersectionRatio >= 0.65;
+        };
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
+                if (shouldPlay(entry)) {
                     if (!video.src) video.src = src;
                     play();
                 } else if (video.src) {
                     video.pause();
                 }
             },
-            { rootMargin: "300px 0px" }
+            { rootMargin: compactQuery.matches ? "0px" : "300px 0px", threshold: [0, 0.65] }
         );
         observer.observe(video);
         return () => observer.disconnect();

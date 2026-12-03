@@ -10,7 +10,7 @@
  */
 
 import * as React from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate } from "@/router"
 import { LiquidMetalButton } from "@/components/ui/liquid-metal"
 
 /* ────────────────────────────────────────────────────────────────────

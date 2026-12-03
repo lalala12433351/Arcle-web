@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
-import team1Thumb from "/assets/img/team/libin-ceo.jpg"
-import BlogPostComments from './BlogPostComments';
+import { Link } from "@/router";
 import BlogCommentForm from './BlogCommentForm';
 import handleSmoothScroll from '../utilities/handleSmoothScroll';
 import SocialShareV3 from '../social/SocialShareV3';
@@ -13,6 +11,7 @@ import FollowWidget from '../widgets/FollowWidget';
 import TagsWidget from '../widgets/TagsWidget';
 import RecentPostsWidgetLight from '../widgets/RecentPostsWidgetLight';
 
+const team1Thumb = "/assets/img/team/libin-ceo.jpg";import BlogPostComments from './BlogPostComments';
 interface DataType {
     id?: number;
     date?: string;

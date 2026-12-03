@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
-import team10 from '/assets/img/team/10.jpg';
-import team11 from '/assets/img/team/11.jpg';
-import team12 from '/assets/img/team/12.jpg';
+import { Link } from '@/router';
 
+const team10 = "/assets/img/team/10.jpg";
+const team11 = "/assets/img/team/11.jpg";
+const team12 = "/assets/img/team/12.jpg";
 const BannerV6 = () => {
     return (
         <>

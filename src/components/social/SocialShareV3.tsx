@@ -1,6 +1,6 @@
-import twitter from '/assets/img/icon/twitter.png';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
+const twitter = "/assets/img/icon/twitter.png";
 const SocialShareV3 = () => {
     return (
         <>

@@ -1,6 +1,6 @@
-import twitterDark from '/assets/img/icon/twitter-dark.png';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
+const twitterDark = "/assets/img/icon/twitter-dark.png";
 const SocialShareV2 = () => {
     return (
         <>

@@ -1,12 +1,12 @@
-import illustration6 from '/assets/img/illustration/6.png';
-import thumb10 from '/assets/img/thumb/10.jpg';
-import icon12 from '/assets/img/icon/12.png';
-import icon13 from '/assets/img/icon/13.png';
-import icon31 from '/assets/img/icon/31.png';
-import icon32 from '/assets/img/icon/32.png';
-import { Link } from 'react-router-dom';
+import { Link } from '@/router';
 import useUpDownScroll from '../../hooks/useUpDownScroll';
 
+const illustration6 = "/assets/img/illustration/6.png";
+const thumb10 = "/assets/img/thumb/10.jpg";
+const icon12 = "/assets/img/icon/12.png";
+const icon13 = "/assets/img/icon/13.png";
+const icon31 = "/assets/img/icon/31.png";
+const icon32 = "/assets/img/icon/32.png";
 interface DataType {
     sectionClass?: string
 }

@@ -1,9 +1,9 @@
-import banner6 from "/assets/img/banner/6.jpg";
 import ServicesV1Data from "../../../src/assets/jsonData/services/ServicesV1Data.json";
 import { services, processSteps } from "../../content/arcleHome";
 import { servicePath } from "../../content/serviceSlug";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
+const banner6 = "/assets/img/banner/6.jpg";
 interface DataType {
     id?: number;
     title?: string;

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/router';
 import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,6 +14,7 @@ const LAYERS = [
   { layer: '3', yPercent: 62 },
   { layer: '4', yPercent: 8 },
 ] as const;
+
 
 const DEFAULT_BACK =
   'https://cdn.21st.dev/assets/mirror/a4/a43f4eae3459c461345ee676f12d6e1ddca65e8a5279a5af00d475b17ff83aea.webp';
@@ -76,28 +77,46 @@ export function ParallaxComponent({
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: triggerElement,
-          start: '0% 0%',
-          end: '100% 0%',
-          scrub: true,
-        },
-      });
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        mobile: '(max-width: 767px)',
+        desktop: '(min-width: 768px)',
+      },
+      (context) => {
+        const mobile = Boolean(context.conditions?.mobile);
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: triggerElement,
+            start: '0% 0%',
+            end: mobile ? '70% 0%' : '100% 0%',
+            scrub: true,
+          },
+        });
 
-      LAYERS.forEach((layerObj, idx) => {
-        const targets = triggerElement.querySelectorAll(`[data-parallax-layer="${layerObj.layer}"]`);
-        if (!targets.length) return;
-        tl.to(
-          targets,
-          { yPercent: layerObj.yPercent, ease: 'none' },
-          idx === 0 ? undefined : '<'
-        );
-      });
-    }, root);
+        const layer = (id: string) => triggerElement.querySelectorAll(`[data-parallax-layer="${id}"]`);
 
-    return () => ctx.revert();
+        if (mobile) {
+          /* Copy stays readable, then fades where it is. The penguin sinks
+             off the bottom and only fades once it is on its way out. */
+          tl.to(layer('1'), { yPercent: 10, ease: 'none', duration: 1 }, 0);
+          tl.to(layer('2'), { yPercent: 6, ease: 'none', duration: 1 }, 0);
+          tl.to(layer('3'), { yPercent: -8, ease: 'none', duration: 1 }, 0);
+          tl.to(layer('3'), { autoAlpha: 0, ease: 'none', duration: 0.38 }, 0.45);
+          tl.to(layer('4'), { yPercent: 34, ease: 'none', duration: 1 }, 0);
+          tl.to(layer('4'), { autoAlpha: 0, ease: 'none', duration: 0.32 }, 0.62);
+          return;
+        }
+
+        LAYERS.forEach((layerObj, idx) => {
+          const targets = layer(layerObj.layer);
+          if (!targets.length) return;
+          tl.to(targets, { yPercent: layerObj.yPercent, ease: 'none' }, idx === 0 ? undefined : '<');
+        });
+      }
+    );
+
+    return () => mm.revert();
   }, []);
 
   return (

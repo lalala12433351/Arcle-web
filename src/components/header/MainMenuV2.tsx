@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
 interface DataType {
     toggleSubMenu2?: (event: React.MouseEvent<HTMLAnchorElement>) => void;

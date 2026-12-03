@@ -10,7 +10,7 @@ import {
     Wrench,
     type LucideIcon,
 } from "lucide-react";
-import "../../pages/servicesPages/DevelopmentStudio.css";
+import "../../views/servicesPages/DevelopmentStudio.css";
 
 interface ServiceGroup {
     label: string;

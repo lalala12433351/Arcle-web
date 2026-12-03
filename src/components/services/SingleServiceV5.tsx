@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import useHoverEffect from "../../hooks/useHoverEffect";
 
 interface DataType {

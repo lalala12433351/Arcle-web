@@ -236,9 +236,21 @@ body.bg-dark .client-roster__logo {
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023px) {
     .client-roster__board {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 56px;
+    }
+
+    .client-roster__card {
+        min-height: 260px;
+        padding: 28px 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .client-roster__board {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         margin-top: 56px;
     }
 

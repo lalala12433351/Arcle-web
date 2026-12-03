@@ -10,7 +10,7 @@ type Sequence = {
 };
 
 const STACK_MAX = 767;
-const DESKTOP_MIN = 992;
+const DESKTOP_MIN = 1024;
 
 const sequenceOf = (active: number, completeAll: boolean): Sequence => ({ active, completeAll });
 
@@ -195,7 +195,9 @@ export const useProcessSequence = (rootRef: RefObject<HTMLElement | null>) => {
             const target = sequenceRoot(root);
             const available = window.innerHeight - navOverlap() - 24;
             const fits = window.innerWidth >= DESKTOP_MIN && target.offsetHeight > 0 && target.offsetHeight <= available;
-            if (fits) {
+            const canPin = fits
+                && window.matchMedia("(hover: hover) and (pointer: fine) and (min-height: 760px)").matches;
+            if (canPin) {
                 setMode("pin");
                 if (trigger) ScrollTrigger.refresh();
                 else createPin(target);

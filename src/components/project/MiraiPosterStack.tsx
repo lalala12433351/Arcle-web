@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import ScrollStack, { ScrollStackItem } from "../ScrollStack";
 import type { WorkVideo } from "../../content/works";
+import { useFineDesktopMotion } from "../../hooks/fineDesktopMotion";
 import "./MiraiPosterStack.css";
 
 type MiraiPosterStackProps = {
@@ -12,8 +13,10 @@ type MiraiPosterStackProps = {
 };
 
 const MiraiPosterStack = ({ posters }: MiraiPosterStackProps) => {
+    const fine = useFineDesktopMotion();
+
     useEffect(() => {
-        if (!posters.length) return;
+        if (!fine || !posters.length) return;
 
         gsap.registerPlugin(ScrollTrigger);
 
@@ -38,9 +41,25 @@ const MiraiPosterStack = ({ posters }: MiraiPosterStackProps) => {
             gsap.ticker.lagSmoothing(500, 33);
             lenis.destroy();
         };
-    }, [posters.length]);
+    }, [fine, posters.length]);
 
     if (!posters.length) return null;
+
+    if (!fine) {
+        return (
+            <section className="mirai-poster-stack mirai-poster-stack--static" aria-label="Mirai campaign posters">
+                {posters.map((poster) => (
+                    <img
+                        key={poster.src}
+                        src={poster.src}
+                        alt={poster.label}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                ))}
+            </section>
+        );
+    }
 
     return (
         <section className="mirai-poster-stack" aria-label="Mirai campaign posters">

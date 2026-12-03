@@ -292,8 +292,8 @@ body.bg-dark:has(.arcle-parallax-hero) nav.navbar.validnavs.navbar-fixed.arcle-c
 
 @media (max-width: 767px) {
   .parallax__layers img.parallax__layer-img--penguin {
-    bottom: 18%;
-    height: 38%;
+    bottom: -6%;
+    height: 46%;
   }
 
   .parallax__layer-title {
@@ -307,7 +307,7 @@ body.bg-dark:has(.arcle-parallax-hero) nav.navbar.validnavs.navbar-fixed.arcle-c
   }
 
   .parallax__eyebrow {
-    top: 72px;
+    top: 52px;
     max-width: calc(100% - 40px);
     font-size: 11px;
     letter-spacing: 0.1em;
@@ -325,9 +325,9 @@ body.bg-dark:has(.arcle-parallax-hero) nav.navbar.validnavs.navbar-fixed.arcle-c
   }
 
   .parallax__title {
-    top: 100px;
-    width: min(92vw, 7.4ch);
-    font-size: clamp(52px, 15vw, 80px);
+    top: 74px;
+    width: min(92vw, 18ch);
+    font-size: clamp(36px, 11vw, 44px);
   }
 
   .parallax__body {
@@ -349,7 +349,7 @@ body.bg-dark:has(.arcle-parallax-hero) nav.navbar.validnavs.navbar-fixed.arcle-c
   }
 
   .parallax__fade {
-    height: 11%;
+    height: 12%;
   }
 
   .parallax__cue {
@@ -357,7 +357,7 @@ body.bg-dark:has(.arcle-parallax-hero) nav.navbar.validnavs.navbar-fixed.arcle-c
   }
 }
 
-@media (max-height: 640px) {
+@media (max-height: 740px) and (min-width: 768px) {
   .parallax__eyebrow {
     top: 68px;
   }

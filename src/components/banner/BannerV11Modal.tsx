@@ -1,12 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import BannerV11Data from "../../assets/jsonData/banner/BannerV11Data.json"
-import portfolio11 from "/assets/img/portfolio/11.jpg"
-import portfolio13 from "/assets/img/portfolio/13.jpg"
-import portfolio14 from "/assets/img/portfolio/14.jpg"
-import portfolio15 from "/assets/img/portfolio/15.jpg"
 
-const BannerV11Modal = () => {
-
+const portfolio11 = "/assets/img/portfolio/11.jpg";const portfolio13 = "/assets/img/portfolio/13.jpg";const portfolio14 = "/assets/img/portfolio/14.jpg";const portfolio15 = "/assets/img/portfolio/15.jpg";const BannerV11Modal = () => {
     return (
         <>
             {BannerV11Data.map(banner =>

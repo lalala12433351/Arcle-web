@@ -1,9 +1,8 @@
 import PortfolioV5Data from '../../../src/assets/jsonData/portfolio/PortfolioV5Data.json';
 import useUpDownScroll from '../../hooks/useUpDownScroll';
 import SinglePortfolioV5 from './SinglePortfolioV5';
-import shape2 from "/assets/img/shape/2.png"
 
-interface DataType {
+const shape2 = "/assets/img/shape/2.png";interface DataType {
     hasShape?: boolean
 }
 

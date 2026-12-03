@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { scrollWindowToTop } from "../components/utilities/RoutesScrollToTop";
+import { FINE_DESKTOP_MOTION } from "./fineDesktopMotion";
 
 let lenis: Lenis | null = null;
 let users = 0;
@@ -43,7 +44,22 @@ function releasePageLenis() {
 export function usePageLenis(enabled = true) {
     useLayoutEffect(() => {
         if (!enabled) return;
-        acquirePageLenis();
-        return () => releasePageLenis();
+        const query = window.matchMedia(FINE_DESKTOP_MOTION);
+        let held = false;
+        const sync = () => {
+            if (query.matches && !held) {
+                acquirePageLenis();
+                held = true;
+            } else if (!query.matches && held) {
+                releasePageLenis();
+                held = false;
+            }
+        };
+        sync();
+        query.addEventListener("change", sync);
+        return () => {
+            query.removeEventListener("change", sync);
+            if (held) releasePageLenis();
+        };
     }, [enabled]);
 }

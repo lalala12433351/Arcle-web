@@ -5,8 +5,9 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import type { WallServiceKey } from "../components/services/wall/serviceWallContent";
 import { activeFaceAt, restProgress, sceneBuilders } from "../components/services/wall/serviceWallTimelines";
+import { FINE_DESKTOP_MOTION } from "./fineDesktopMotion";
 
-const PINNED_QUERY = "(min-width: 1101px) and (min-height: 760px)";
+const PINNED_QUERY = `${FINE_DESKTOP_MOTION} and (min-height: 760px)`;
 
 const useServicesScroll = (rootRef: RefObject<HTMLElement | null>) => {
     useLayoutEffect(() => {
@@ -21,7 +22,7 @@ const useServicesScroll = (rootRef: RefObject<HTMLElement | null>) => {
         let lenis: Lenis | null = null;
         let tick: ((time: number) => void) | null = null;
 
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (window.matchMedia(FINE_DESKTOP_MOTION).matches) {
             lenis = new Lenis({
                 lerp: 0.08,
                 smoothWheel: true,

@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
-import logoLight from "/assets/img/logo-light.png";
-import logo from "/assets/img/logo.png";
+import { Link } from "@/router";
 
+const logoLight = "/assets/img/logo-light.png";
+const logo = "/assets/img/logo.png";
 interface DataType {
     sectionClass?: string;
 }

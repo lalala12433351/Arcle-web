@@ -1,10 +1,10 @@
-import about1 from "/assets/img/about/1.jpg";
-import about4 from "/assets/img/about/4.jpg";
 import SkillProgressData from "../../../src/assets/jsonData/progress/SkillProgressData.json";
 import SkillProgress from "../process/SkillProgress";
 import SplitText from "../animation/SplitText.jsx"
 import useUpDownScrollV2 from "../../hooks/useUpDownScrollV2";
 
+const about1 = "/assets/img/about/1.jpg";
+const about4 = "/assets/img/about/4.jpg";
 interface DataType {
     sectionClass?: string
 }

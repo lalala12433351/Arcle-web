@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 
@@ -12,8 +12,14 @@ const CursorEffect = () => {
     const posY = useRef(0);
     const mouseX = useRef(0);
     const mouseY = useRef(0);
+    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    useEffect(() => {
+        if (!mounted) return;
         const cursor = cursorRef.current;
         const follower = followerRef.current;
 
@@ -78,7 +84,9 @@ const CursorEffect = () => {
             finePointer.removeEventListener("change", syncNativeCursor);
             root.classList.remove("arcle-custom-cursor");
         };
-    }, []);
+    }, [mounted]);
+
+    if (!mounted) return null;
 
     return createPortal(
         <div className="cursor-hover-parent">

@@ -1,12 +1,12 @@
-import { Link } from "react-router-dom";
-import logoLight from "/assets/img/logo-light.png";
-import logo from "/assets/img/logo.png";
+import { Link } from "@/router";
 import MainMenu from "./MainMenu";
 import useSubMenuToggle from "../../hooks/useSubMenuToggle";
 import useSidebarMenu from "../../hooks/useSidebarMenu";
 import SidebarInfo from "./SidebarInfo";
 import useSidebarInfo from "../../hooks/useSidebarInfo";
 
+const logoLight = "/assets/img/logo-light.png";
+const logo = "/assets/img/logo.png";
 const HeaderV8 = () => {
 
     const { isOpen, openMenu, closeMenu } = useSidebarMenu();

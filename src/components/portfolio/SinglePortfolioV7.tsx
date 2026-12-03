@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom";
-import arrowThree from "/assets/img/icon/arrow-three.png"
+import { Link } from "@/router";
 
-interface DataType {
+const arrowThree = "/assets/img/icon/arrow-three.png";interface DataType {
     id?: number;
     thumb?: string;
     date?: string;

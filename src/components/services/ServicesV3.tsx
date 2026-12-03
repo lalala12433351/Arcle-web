@@ -1,10 +1,10 @@
-import arrowLongRight from '/assets/img/icon/arrow-long-right.png';
 import ServicesV3Data from "../../../src/assets/jsonData/services/ServicesV3Data.json";
 import SingleServiceV3 from './SingleServiceV3';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import SplitText from "../animation/SplitText.jsx"
 import useActiveIndex from '../../hooks/useActiveIndex';
 
+const arrowLongRight = "/assets/img/icon/arrow-long-right.png";
 interface DataType {
     sectionClass?: string;
     hasTitle?: boolean;

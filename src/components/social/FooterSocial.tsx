@@ -1,6 +1,6 @@
-import twitter from "/assets/img/icon/twitter.png"
-import { Link } from "react-router-dom";
 
+
+const twitter = "/assets/img/icon/twitter.png";import { Link } from "@/router";
 const FooterSocial = () => {
     return (
         <>

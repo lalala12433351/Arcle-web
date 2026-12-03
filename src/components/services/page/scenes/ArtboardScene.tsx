@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import type { SceneProps } from "../ServiceCanvas";
 import { usePlayedOnce } from "../useServicesPage";
 import SceneTabs from "./SceneTabs";

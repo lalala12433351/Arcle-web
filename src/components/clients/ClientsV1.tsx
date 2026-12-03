@@ -1,19 +1,19 @@
-import team10 from '/assets/img/team/10.jpg';
-import team11 from '/assets/img/team/11.jpg';
-import team12 from '/assets/img/team/12.jpg';
-import team13 from '/assets/img/team/13.jpg';
-import brand10 from "/assets/img/brand/10.png";
-import brand2 from "/assets/img/brand/2.png";
-import brand3 from "/assets/img/brand/3.png";
-import brand4 from "/assets/img/brand/4.png";
-import brand8 from "/assets/img/brand/8.png";
-import brand6 from "/assets/img/brand/6.png";
-import brand7 from "/assets/img/brand/9.png";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import CountUp from 'react-countup';
 import handleSmoothScroll from '../utilities/handleSmoothScroll';
 import SplitText from "../animation/SplitText.jsx"
 
+const team10 = "/assets/img/team/10.jpg";
+const team11 = "/assets/img/team/11.jpg";
+const team12 = "/assets/img/team/12.jpg";
+const team13 = "/assets/img/team/13.jpg";
+const brand10 = "/assets/img/brand/10.png";
+const brand2 = "/assets/img/brand/2.png";
+const brand3 = "/assets/img/brand/3.png";
+const brand4 = "/assets/img/brand/4.png";
+const brand8 = "/assets/img/brand/8.png";
+const brand6 = "/assets/img/brand/6.png";
+const brand7 = "/assets/img/brand/9.png";
 interface DataType {
     sectionClass?: string
 }

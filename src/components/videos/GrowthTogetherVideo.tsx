@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./GrowthTogetherVideo.css";
+import { FINE_DESKTOP_MOTION } from "../../hooks/fineDesktopMotion";
 
 const GrowthTogetherVideo = () => {
     const frameRef = useRef<HTMLDivElement>(null);
@@ -24,13 +25,13 @@ const GrowthTogetherVideo = () => {
             if (pending) pending.catch(() => {});
         };
 
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fine = window.matchMedia(FINE_DESKTOP_MOTION).matches;
 
         const ctx = gsap.context(() => {
             gsap.set(frame, { transformStyle: "preserve-3d", transformOrigin: "center center" });
 
-            if (reduced) {
-                gsap.set(frame, { scale: 1, rotateX: 8, rotateY: -10 });
+            if (!fine) {
+                gsap.set(frame, { scale: 1, rotateX: 0, rotateY: 0 });
                 return;
             }
 
@@ -53,8 +54,10 @@ const GrowthTogetherVideo = () => {
         }, frame);
 
         const GROWTH_VIDEO = "/assets/video/growth-together.mp4?v=4";
+        const compact = window.matchMedia("(max-width: 1023px)").matches;
         const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
+            const visible = entry.isIntersecting && (!compact || entry.intersectionRatio >= 0.65);
+            if (visible) {
                 if (!video.dataset.loaded) {
                     video.dataset.loaded = "true";
                     video.src = GROWTH_VIDEO;
@@ -63,7 +66,7 @@ const GrowthTogetherVideo = () => {
             } else {
                 video.pause();
             }
-        }, { rootMargin: "300px 0px", threshold: 0.2 });
+        }, { rootMargin: compact ? "0px" : "300px 0px", threshold: compact ? [0, 0.65] : 0.2 });
         observer.observe(frame);
 
         return () => {

@@ -1,10 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import AccordionV1Data from "../../assets/jsonData/accordion/AccordionV1Data.json";
-import portfolio13 from "/assets/img/portfolio/13.jpg"
-import portfolio14 from "/assets/img/portfolio/14.jpg"
 
-const AccordionV1Modal = () => {
-
+const portfolio13 = "/assets/img/portfolio/13.jpg";const portfolio14 = "/assets/img/portfolio/14.jpg";const AccordionV1Modal = () => {
     return (
         <>
             {AccordionV1Data.map(data =>

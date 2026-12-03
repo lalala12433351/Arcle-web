@@ -2,7 +2,7 @@ import BlogV3Data from "../../../src/assets/jsonData/blog/BlogV3Data.json";
 import SingleBlog3ColumnLight from './SingleBlog3ColumnLight';
 import { useEffect, useState } from 'react';
 import Pagination from 'react-paginate';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from '@/router';
 
 interface DataType {
     sectionClass?: string

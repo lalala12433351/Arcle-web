@@ -1,6 +1,6 @@
-import thumb4 from '/assets/img/thumb/4.jpg';
 import CountUp from 'react-countup';
 
+const thumb4 = "/assets/img/thumb/4.jpg";
 const BannerV10 = () => {
 
     return (

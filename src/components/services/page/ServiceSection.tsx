@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import CapabilityList from "./CapabilityList";
 import ServiceCanvas from "./ServiceCanvas";
 import type { ServiceEntry } from "./servicesContent";

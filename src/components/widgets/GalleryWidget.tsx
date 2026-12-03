@@ -1,5 +1,5 @@
 import GalleryData from '../../../src/assets/jsonData/widgets/GalleryWidgetData.json'
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 
 const GalleryWidget = () => {

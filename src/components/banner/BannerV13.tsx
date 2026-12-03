@@ -1,7 +1,4 @@
-import shape6 from "/assets/img/shape/6.png"
-import arrowDown from "/assets/img/icon/arrow-down.png"
-
-const BannerV13 = () => {
+const shape6 = "/assets/img/shape/6.png";const arrowDown = "/assets/img/icon/arrow-down.png";const BannerV13 = () => {
     return (
         <>
             <div className="banner-style-thirteen-area">

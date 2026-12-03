@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import designArc from "./logos/design-arc.webp";
 import kiteAviation from "./logos/kite-aviation.png";
@@ -26,14 +26,14 @@ const clients: Client[] = [
         name: "Design Arc",
         lead: "Office interiors that get found.",
         body: "Search, answer-engine visibility and campaigns so companies looking for fit-outs in Bangalore reach Design Arc and turn into qualified enquiries.",
-        logo: designArc,
+        logo: designArc.src,
         href: "/projects/design-arc-interiors",
     },
     {
         name: "Kite",
         lead: "Admissions with a real follow-up.",
         body: "Course pages, paid campaigns and a CRM so aviation and hospitality enquiries move from the first click to a counselling session.",
-        logo: kiteAviation,
+        logo: kiteAviation.src,
         href: "/projects/kite-aviation-institute",
         mark: "kite",
     },
@@ -41,53 +41,54 @@ const clients: Client[] = [
         name: "Updrive",
         lead: "A brand kept in the market.",
         body: "Updrive sits on this roster beside the studios whose sites, search and film we build and keep in front of the people who buy.",
-        logo: updrive,
+        logo: updrive.src,
     },
     {
         name: "Mirai",
         lead: "A furniture brand, established from day one.",
         body: "Identity, a product site, search and social so offices buying furniture in Bangalore can find Mirai and enquire.",
-        logo: mirai,
+        logo: mirai.src,
         href: "/projects/mirai",
     },
     {
         name: "Mercedes-Benz",
         lead: "A marque, kept local.",
         body: "Dealer-side content and campaigns so buyers in the region find the showroom and book a drive.",
-        logo: mercedesBenz,
+        logo: mercedesBenz.src,
         mark: "square",
     },
     {
         name: "G.K. Vale",
         lead: "Since 1910, still in view.",
         body: "A heritage photography name kept in front of the people looking for it today.",
-        logo: gkVale,
+        logo: gkVale.src,
         mark: "square",
     },
     {
         name: "Stryv Fit",
         lead: "A fitness brand with momentum.",
         body: "Brand, social and film that bring members through the door and keep them training.",
-        logo: stryvFit,
+        logo: stryvFit.src,
         mark: "tile",
     },
     {
         name: "Kerala Blasters",
         lead: "A club and its fans.",
         body: "Content and film for a supporter base that shows up every matchday.",
-        logo: keralaBlasters,
+        logo: keralaBlasters.src,
         mark: "square",
     },
     {
         name: "Vantage Point",
         lead: "Property, presented properly.",
         body: "Listings, search and campaigns so buyers find Vantage Point Property and enquire.",
-        logo: vantagePoint,
+        logo: vantagePoint.src,
     },
 ];
 
 const columnQueries: [string, number][] = [
     ["(min-width: 1200px)", 6],
+    ["(min-width: 1024px)", 4],
     ["(min-width: 768px)", 3],
     ["(min-width: 480px)", 2],
 ];
@@ -96,7 +97,10 @@ const ClientRoster = () => {
     const reduceMotion = useReducedMotion();
     const [active, setActive] = useState(0);
     const [lit, setLit] = useState(false);
-    const [columns, setColumns] = useState(6);
+    const [columns, setColumns] = useState(() => {
+        if (typeof window === "undefined") return 1;
+        return columnQueries.find(([media]) => window.matchMedia(media).matches)?.[1] ?? 1;
+    });
 
     useEffect(() => {
         const queries = columnQueries.map(([media, count]) => [window.matchMedia(media), count] as const);

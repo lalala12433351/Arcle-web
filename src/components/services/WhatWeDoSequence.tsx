@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EncryptedText } from "@/components/ui/encrypted-text";
 import { usePageLenis } from "../../hooks/usePageLenis";
+import { useFineDesktopMotion, useShortViewport } from "../../hooks/fineDesktopMotion";
 import CrmHighlight from "./CrmHighlight";
 import HrSolutions from "./HrSolutions";
 import "./WhatWeDoSequence.css";
@@ -26,8 +27,11 @@ const WhatWeDoSequence = () => {
     const [reduce] = useState(
         () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
+    const fine = useFineDesktopMotion();
+    const short = useShortViewport();
+    const staticLayout = reduce || !fine || short;
 
-    usePageLenis(!reduce);
+    usePageLenis(!staticLayout);
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
@@ -37,7 +41,7 @@ const WhatWeDoSequence = () => {
         const support = supportRef.current;
         const crm = crmRef.current;
         const hr = hrRef.current;
-        if (!section || !track || !intro || !title || !support || !crm || !hr || reduce) return;
+        if (!section || !track || !intro || !title || !support || !crm || !hr || staticLayout) return;
 
         gsap.registerPlugin(ScrollTrigger);
 
@@ -300,11 +304,11 @@ const WhatWeDoSequence = () => {
             mm.revert();
             ctx.revert();
         };
-    }, [reduce]);
+    }, [staticLayout]);
 
     return (
         <section
-            className={`wwd${reduce ? " wwd--static" : ""}`}
+            className={`wwd${staticLayout ? " wwd--static" : ""}`}
             ref={sectionRef}
             aria-labelledby="what-we-do-title"
         >
@@ -325,10 +329,10 @@ const WhatWeDoSequence = () => {
                     </div>
                 </div>
                 <div className="wwd__panel" ref={crmRef}>
-                    <CrmHighlight embedded={!reduce} />
+                    <CrmHighlight embedded={!staticLayout} />
                 </div>
                 <div className="wwd__panel" ref={hrRef}>
-                    <HrSolutions embedded={!reduce} />
+                    <HrSolutions embedded={!staticLayout} />
                 </div>
             </div>
         </section>

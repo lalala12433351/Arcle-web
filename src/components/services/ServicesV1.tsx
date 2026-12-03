@@ -1,7 +1,7 @@
 import ServicesV1Data from "../../../src/assets/jsonData/services/ServicesV1Data.json"
 import SplitText from "../animation/SplitText.jsx"
 import { EncryptedText } from "@/components/ui/encrypted-text";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import { useEffect, useRef, useState } from "react";
 import { servicePath } from "../../content/serviceSlug";
 

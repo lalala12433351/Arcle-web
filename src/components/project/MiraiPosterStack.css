@@ -1,3 +1,19 @@
+.mirai-poster-stack--static {
+    display: grid;
+    gap: 16px;
+    width: min(100% - 32px, 420px);
+    margin: 8px auto 0;
+}
+
+.mirai-poster-stack--static img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 819 / 1024;
+    object-fit: cover;
+    border-radius: 24px;
+    background: #111;
+}
+
 .mirai-poster-stack {
     width: 100%;
     margin-top: 8px;

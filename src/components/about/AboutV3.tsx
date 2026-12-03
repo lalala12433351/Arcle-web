@@ -1,8 +1,8 @@
 import useScrollAnimation from '../../hooks/useScrollAnimation';
 import useUpDownScroll from '../../hooks/useUpDownScroll';
-import thumb11 from '/assets/img/thumb/11.jpg';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
+const thumb11 = "/assets/img/thumb/11.jpg";
 interface DataType {
     sectionClass?: string
 }

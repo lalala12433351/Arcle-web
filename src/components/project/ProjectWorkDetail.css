@@ -26,7 +26,7 @@
 .work-detail__hero .work-detail__media--portrait {
     width: min(
         calc(100% - (var(--work-detail-pad) * 2)),
-        calc(min(85vh, 880px) * 9 / 16),
+        calc(min(85svh, 880px) * 9 / 16),
         480px
     );
     aspect-ratio: 9 / 16;
@@ -35,8 +35,9 @@
 /* Landscape hero: full-bleed 16:9 — video covers the frame (no letterbox, no stretch) */
 .work-detail__hero .work-detail__media--full {
     width: 100%;
-    height: min(calc(100vw * 9 / 16), 78vh);
-    aspect-ratio: auto;
+    height: auto;
+    max-height: 78svh;
+    aspect-ratio: 16 / 9;
     background: #111;
 }
 
@@ -643,5 +644,11 @@
 
     .work-detail__case {
         padding: 28px 20px 32px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .work-detail {
+        --work-detail-max: 1440px;
     }
 }

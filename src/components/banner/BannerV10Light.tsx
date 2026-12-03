@@ -1,6 +1,6 @@
-import thumb13 from '/assets/img/thumb/13.jpg'
-import CountUp from 'react-countup';
 
+
+const thumb13 = "/assets/img/thumb/13.jpg";import CountUp from 'react-countup';
 const BannerV10Light = () => {
     return (
         <>

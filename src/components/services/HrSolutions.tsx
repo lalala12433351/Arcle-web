@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePageLenis } from "../../hooks/usePageLenis";
+import { useFineDesktopMotion } from "../../hooks/fineDesktopMotion";
 import attendance from "../../assets/img/hr/attendance.jpg";
 import report from "../../assets/img/hr/report.jpg";
 import "./HrSolutions.css";
@@ -27,11 +28,13 @@ const HrSolutions = ({ embedded = false }: { embedded?: boolean }) => {
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    usePageLenis(!prefersReducedMotion && !embedded);
+    const fine = useFineDesktopMotion();
+
+    usePageLenis(fine && !prefersReducedMotion && !embedded);
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
-        if (!section || prefersReducedMotion || embedded) return;
+        if (!section || !fine || prefersReducedMotion || embedded) return;
 
         gsap.registerPlugin(ScrollTrigger);
 
@@ -121,7 +124,7 @@ const HrSolutions = ({ embedded = false }: { embedded?: boolean }) => {
         requestAnimationFrame(() => ScrollTrigger.refresh());
 
         return () => ctx.revert();
-    }, [embedded, prefersReducedMotion]);
+    }, [embedded, fine, prefersReducedMotion]);
 
     return (
         <section className="hr-solutions default-padding" ref={sectionRef} aria-labelledby="hr-solutions-title">
@@ -146,7 +149,7 @@ const HrSolutions = ({ embedded = false }: { embedded?: boolean }) => {
                     <div className="hr-solutions__stage">
                         <figure className="hr-solutions__shot hr-solutions__shot--attendance">
                             <img
-                                src={attendance}
+                                src={attendance.src}
                                 alt="Attendance workspace with the workday timer, weekly hours, and punch log"
                                 width={1024}
                                 height={954}
@@ -154,7 +157,7 @@ const HrSolutions = ({ embedded = false }: { embedded?: boolean }) => {
                         </figure>
                         <figure className="hr-solutions__shot hr-solutions__shot--report">
                             <img
-                                src={report}
+                                src={report.src}
                                 alt="October attendance report with present days, work hours, leave, and the monthly calendar"
                                 width={1024}
                                 height={907}

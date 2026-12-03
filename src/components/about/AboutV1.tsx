@@ -1,10 +1,4 @@
-import team10 from '/assets/img/team/10.jpg';
-import team11 from '/assets/img/team/11.jpg';
-import team12 from '/assets/img/team/12.jpg';
-import arrowIcon from '/assets/img/icon/arrow.png';
-import arrowThemeIcon from '/assets/img/icon/arrow-theme.png';
-import banner3 from '/assets/img/banner/3.jpg';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import SkillProgress from '../process/SkillProgress';
 import SkillProgressData from "../../../src/assets/jsonData/progress/SkillProgressData.json";
 import ModalVideo from 'react-modal-video';
@@ -14,7 +8,12 @@ import CountUp from 'react-countup';
 import useScrollAnimation from '../../hooks/useScrollAnimation';
 import useThumbParallax from '../../hooks/useThumbParallax';
 
-
+const team10 = "/assets/img/team/10.jpg";
+const team11 = "/assets/img/team/11.jpg";
+const team12 = "/assets/img/team/12.jpg";
+const arrowIcon = "/assets/img/icon/arrow.png";
+const arrowThemeIcon = "/assets/img/icon/arrow-theme.png";
+const banner3 = "/assets/img/banner/3.jpg";
 interface DataType {
     lightMode?: boolean;
 }

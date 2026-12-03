@@ -1,5 +1,5 @@
 import SocialShareV1 from "../social/SocialShareV1";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
 interface DataType {
     id?: number;

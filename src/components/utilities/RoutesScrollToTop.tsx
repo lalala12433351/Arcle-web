@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '@/router';
 
 if (typeof history !== "undefined" && "scrollRestoration" in history) {
     history.scrollRestoration = "manual";

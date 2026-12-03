@@ -1,8 +1,8 @@
-import team10Thumb from '/assets/img/team/10.jpg';
-import team11Thumb from '/assets/img/team/11.jpg';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import handleSmoothScroll from '../utilities/handleSmoothScroll';
 
+const team10Thumb = "/assets/img/team/10.jpg";
+const team11Thumb = "/assets/img/team/11.jpg";
 const BlogPostComments = () => {
     return (
         <>

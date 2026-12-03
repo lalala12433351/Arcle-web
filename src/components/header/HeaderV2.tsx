@@ -1,12 +1,10 @@
 import FooterSocial from '../social/FooterSocial';
-import logo from "/assets/img/logo.png"
-import logoLight from "/assets/img/logo-light.png"
-import { Link } from "react-router-dom";
 import SidebarMenu from './SidebarMenu';
 import useSidebarMenu from '../../hooks/useSidebarMenu';
 import useStickyMenu from '../../hooks/useStickyMenu';
 import useSidebarInfo from '../../hooks/useSidebarInfo';
 
+const logo = "/assets/img/logo.png";const logoLight = "/assets/img/logo-light.png";import { Link } from "@/router";
 const HeaderV2 = () => {
 
     const { isOpen, openMenu, closeMenu } = useSidebarMenu();

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -10,6 +10,7 @@ import AccordionGallery from "../AccordionGallery";
 import MiraiPosterStack from "./MiraiPosterStack";
 import YouTubePlayer from "./YouTubePlayer";
 import "./ProjectWorkDetail.css";
+import { FINE_DESKTOP_MOTION } from "../../hooks/fineDesktopMotion";
 
 const designArcGalleryItems = [
     {
@@ -301,7 +302,7 @@ const ProjectWorkDetail = ({ work }: ProjectWorkDetailProps) => {
         if (!isDesignArc) return;
 
         gsap.registerPlugin(ScrollTrigger);
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fineDesktop = window.matchMedia(FINE_DESKTOP_MOTION).matches;
         const root = document.documentElement;
         root.classList.add("design-arc-smooth");
 
@@ -309,7 +310,7 @@ const ProjectWorkDetail = ({ work }: ProjectWorkDetailProps) => {
         let tick: ((time: number) => void) | null = null;
         let motion: gsap.Context | null = null;
 
-        if (!reduced) {
+        if (fineDesktop) {
             lenis = new Lenis({
                 lerp: 0.08,
                 smoothWheel: true,

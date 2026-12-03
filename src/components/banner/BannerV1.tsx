@@ -1,9 +1,9 @@
-import illustration5 from '/assets/img/illustration/5.png';
-import illustration8 from '/assets/img/illustration/8.png';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import SplitText from "../animation/SplitText.jsx"
-import Animate from '../animation/Animate.js';
+import Animate from '../animation/Animate';
 
+const illustration5 = "/assets/img/illustration/5.png";
+const illustration8 = "/assets/img/illustration/8.png";
 const BannerV1 = () => {
     return (
         <>

@@ -1,10 +1,10 @@
-import thumb9 from '/assets/img/thumb/9.jpg';
-import thumb8 from '/assets/img/thumb/8.jpg';
-import thumb14 from '/assets/img/thumb/14.jpg';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import CountUp from 'react-countup';
 import SplitText from "../animation/SplitText.jsx"
 
+const thumb9 = "/assets/img/thumb/9.jpg";
+const thumb8 = "/assets/img/thumb/8.jpg";
+const thumb14 = "/assets/img/thumb/14.jpg";
 const BannerV7 = () => {
     return (
         <>

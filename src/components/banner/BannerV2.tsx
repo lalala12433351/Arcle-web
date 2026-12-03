@@ -1,9 +1,9 @@
-import arrowRight from "/assets/img/icon/arrow-right.png";
-import thumb5 from "/assets/img/thumb/5.jpg";
-import thumb6 from "/assets/img/thumb/6.jpg";
-import shape1 from "/assets/img/shape/1.png";
 import SplitText from "../animation/SplitText.jsx"
 
+const arrowRight = "/assets/img/icon/arrow-right.png";
+const thumb5 = "/assets/img/thumb/5.jpg";
+const thumb6 = "/assets/img/thumb/6.jpg";
+const shape1 = "/assets/img/shape/1.png";
 const BannerV2 = () => {
     return (
         <>

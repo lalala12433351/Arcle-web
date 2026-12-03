@@ -1,7 +1,7 @@
 import PortfolioV2Data from "../../../src/assets/jsonData/portfolio/PortfolioV2Data.json";
 import SinglePortfolioV2 from "./SinglePortfolioV2";
 import SplitText from "../animation/SplitText.jsx"
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
 interface DataType {
     hasTitle?: boolean

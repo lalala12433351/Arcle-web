@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import PortfolioV4Data from "../../assets/jsonData/portfolio/PortfolioV4Data.json"
 import SinglePortfolioV7 from "./SinglePortfolioV7";
 

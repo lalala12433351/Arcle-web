@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import CountUp from 'react-countup';
 import { useEffect, useRef, useState } from 'react';
 import ModalVideo from 'react-modal-video';

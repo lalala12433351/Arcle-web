@@ -1,7 +1,7 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Swiper as SwiperType } from 'swiper';
 import BannerV4Data from '../../../src/assets/jsonData/banner/BannerV4Data.json';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import { Autoplay, Controller, EffectFade, FreeMode, Mousewheel } from 'swiper/modules';
 import { useState } from 'react';
 

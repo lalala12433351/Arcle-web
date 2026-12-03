@@ -1,11 +1,6 @@
-import { Link } from "react-router-dom";
-import banner5 from "/assets/img/banner/5.jpg"
-import portfolio13 from "/assets/img/portfolio/13.jpg"
-import portfolio14 from "/assets/img/portfolio/14.jpg"
-import portfolio15 from "/assets/img/portfolio/15.jpg"
-import portfolio44 from "/assets/img/portfolio/44.jpg"
-import PortfolioV4Data from "../../../src//assets/jsonData/portfolio/PortfolioV4Data.json";
+import { Link } from "@/router";
 
+const banner5 = "/assets/img/banner/5.jpg";const portfolio13 = "/assets/img/portfolio/13.jpg";const portfolio14 = "/assets/img/portfolio/14.jpg";const portfolio15 = "/assets/img/portfolio/15.jpg";const portfolio44 = "/assets/img/portfolio/44.jpg";import PortfolioV4Data from "../../../src//assets/jsonData/portfolio/PortfolioV4Data.json";
 interface DataType {
     id?: number;
     title?: string;

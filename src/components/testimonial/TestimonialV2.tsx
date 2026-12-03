@@ -1,12 +1,12 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Swiper as SwiperType } from 'swiper';
 import { Navigation, Controller, FreeMode } from 'swiper/modules';
-import shape3 from '/assets/img/shape/3.png';
 import SplitText from "../animation/SplitText.jsx"
 import TestimonialV2Data from "../../../src/assets/jsonData/testimonial/TestimonialV2Data.json"
 import SingleTestimonialV2 from './SingleTestimonialV2';
 import { useState } from 'react';
 
+const shape3 = "/assets/img/shape/3.png";
 interface DataType {
     sectionClass?: string
 }

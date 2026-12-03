@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import ServiceListData from "@/assets/jsonData/services/ServiceListData.json";
 import { DiagonalCarousel, type DiagonalCarouselItem } from "@/components/ui/diagonal-carousel";
 

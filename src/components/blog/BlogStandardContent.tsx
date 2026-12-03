@@ -2,7 +2,7 @@ import SingleBlogStandard from './SingleBlogStandard';
 import { arclePosts as BlogData } from '../../content/arcleBlog';
 import Pagination from 'react-paginate';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from '@/router';
 
 interface DataType {
     sectionClass?: string;

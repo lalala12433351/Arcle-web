@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import { enquiryHref, enquiryLinks } from "./servicesContent";
 
 const ServicesCta = () => (

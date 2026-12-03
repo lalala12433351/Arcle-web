@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
-import team1Thumb from "/assets/img/team/libin-ceo.jpg"
-import BlogCommentForm from './BlogCommentForm';
+import { Link } from "@/router";
 import SocialShareV3 from '../social/SocialShareV3';
 import { arclePosts as BlogV3Data } from "../../content/arcleBlog";
 import SearchWidget from '../widgets/SearchWidget';
@@ -11,6 +9,7 @@ import ArchiveWidget from '../widgets/ArchiveWidget';
 import FollowWidget from '../widgets/FollowWidget';
 import TagsWidget from '../widgets/TagsWidget';
 
+const team1Thumb = "/assets/img/team/libin-ceo.jpg";import BlogCommentForm from './BlogCommentForm';
 interface DataType {
     id?: number;
     date?: string;

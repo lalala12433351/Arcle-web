@@ -1,12 +1,11 @@
-import { Link } from "react-router-dom";
-import team1Thumb from "/assets/img/team/libin-ceo.jpg"
-import BlogPostComments from './BlogPostComments';
+import { Link } from "@/router";
 import BlogCommentForm from './BlogCommentForm';
 import handleSmoothScroll from '../utilities/handleSmoothScroll';
 import SocialShareV3 from '../social/SocialShareV3';
 import BlogV3Data from "../../../src/assets/jsonData/blog/BlogV3Data.json";
 import Animate from "../animation/Animate";
 
+const team1Thumb = "/assets/img/team/libin-ceo.jpg";import BlogPostComments from './BlogPostComments';
 interface DataType {
     id?: number;
     date?: string;

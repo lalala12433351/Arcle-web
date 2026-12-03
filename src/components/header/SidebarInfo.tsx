@@ -1,8 +1,8 @@
 import SocialShareV3 from '../social/SocialShareV3';
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import HeaderNewsLetter from './HeaderNewsLetter';
-import logoLight from '/assets/img/logo-light.png';
 
+const logoLight = "/assets/img/logo-light.png";
 interface SidebarInfoProps {
     openInfoBar?: () => void;
     isInfoOpen?: boolean;

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePageLenis } from "../../hooks/usePageLenis";
+import { useFineDesktopMotion } from "../../hooks/fineDesktopMotion";
 import dashboard from "../../assets/img/crm/dashboard.jpg";
 import leads from "../../assets/img/crm/leads.jpg";
 import "./CrmHighlight.css";
@@ -12,11 +13,13 @@ const CrmHighlight = ({ embedded = false }: { embedded?: boolean }) => {
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    usePageLenis(!prefersReducedMotion && !embedded);
+    const fine = useFineDesktopMotion();
+
+    usePageLenis(fine && !prefersReducedMotion && !embedded);
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
-        if (!section || prefersReducedMotion || embedded) return;
+        if (!section || !fine || prefersReducedMotion || embedded) return;
 
         gsap.registerPlugin(ScrollTrigger);
 
@@ -72,7 +75,7 @@ const CrmHighlight = ({ embedded = false }: { embedded?: boolean }) => {
         requestAnimationFrame(() => ScrollTrigger.refresh());
 
         return () => ctx.revert();
-    }, [embedded, prefersReducedMotion]);
+    }, [embedded, fine, prefersReducedMotion]);
 
     return (
         <section className="crm-highlight default-padding" ref={sectionRef} aria-labelledby="crm-highlight-title">
@@ -91,10 +94,10 @@ const CrmHighlight = ({ embedded = false }: { embedded?: boolean }) => {
 
                     <div className="crm-highlight__stage">
                         <figure className="crm-highlight__shot crm-highlight__shot--dashboard">
-                            <img src={leads} alt="CRM leads list with contact numbers and follow-up actions" width={1280} height={720} />
+                            <img src={leads.src} alt="CRM leads list with contact numbers and follow-up actions" width={1280} height={720} />
                         </figure>
                         <figure className="crm-highlight__shot crm-highlight__shot--leads">
-                            <img src={dashboard} alt="CRM dashboard with today's calls, talk time, and the due follow-up queue" width={1280} height={720} />
+                            <img src={dashboard.src} alt="CRM dashboard with today's calls, talk time, and the due follow-up queue" width={1280} height={720} />
                         </figure>
                     </div>
                 </div>

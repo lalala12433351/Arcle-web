@@ -1,6 +1,6 @@
-import arrowRightTwo from "/assets/img/icon/arrow-right-two.png";
 import { toast } from "react-toastify";
 
+const arrowRightTwo = "/assets/img/icon/arrow-right-two.png";
 interface FormEventHandler {
     // eslint-disable-next-line no-unused-vars
     (event: React.FormEvent<HTMLFormElement>): void;

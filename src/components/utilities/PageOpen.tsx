@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/router";
 
 const PageReadyContext = createContext<() => (() => void) | void>(() => {});
 
@@ -13,7 +13,7 @@ const prefersReducedMotion = () =>
  */
 const PageOpen = ({ children }: { children: ReactNode }) => {
     const { pathname } = useLocation();
-    const [covered, setCovered] = useState(() => !prefersReducedMotion());
+    const [covered, setCovered] = useState(true);
 
     useLayoutEffect(() => {
         if (prefersReducedMotion()) {

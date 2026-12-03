@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/router";
 import { toast } from "react-toastify";
 
 const interests = ["SEO", "Ads", "Social", "Websites", "Apps", "Branding", "Automation"];

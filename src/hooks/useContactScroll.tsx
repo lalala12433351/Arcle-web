@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { FINE_DESKTOP_MOTION } from "./fineDesktopMotion";
 
 const WIDE_QUERY = "(min-width: 992px)";
 
@@ -25,7 +26,7 @@ const useContactScroll = (rootRef: RefObject<HTMLElement | null>) => {
         let tick: ((time: number) => void) | null = null;
         let onAnchor: ((event: MouseEvent) => void) | null = null;
 
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (window.matchMedia(FINE_DESKTOP_MOTION).matches) {
             lenis = new Lenis({
                 lerp: 0.08,
                 smoothWheel: true,

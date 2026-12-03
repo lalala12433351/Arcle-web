@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -8,6 +8,7 @@ import "lenis/dist/lenis.css";
 import { ArrowUpRight } from "lucide-react";
 import { works } from "../../content/works";
 import { scrollWindowToTop } from "../utilities/RoutesScrollToTop";
+import { FINE_DESKTOP_MOTION } from "../../hooks/fineDesktopMotion";
 import "./ProjectHeroVideo.css";
 
 const HEADLINE = ["You’ve heard what we do.", "Here’s what it looks like."];
@@ -106,7 +107,7 @@ const ProjectHeroVideo = () => {
         // Drop the page we came from before Lenis snapshots window.scrollY.
         ScrollTrigger.clearScrollMemory("manual");
         scrollWindowToTop();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!window.matchMedia(FINE_DESKTOP_MOTION).matches) return;
 
         root.classList.add("work-gallery-smooth");
 

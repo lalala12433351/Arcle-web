@@ -1,9 +1,9 @@
-import banner6 from "/assets/img/banner/6.jpg";
-import portfolio45 from "/assets/img/portfolio/45.jpg";
-import portfolio46 from "/assets/img/portfolio/46.jpg";
 import ServicesV1Data from "../../../src/assets/jsonData/services/ServicesV1Data.json";
-import { Link } from "react-router-dom";
+import { Link } from "@/router";
 
+const banner6 = "/assets/img/banner/6.jpg";
+const portfolio45 = "/assets/img/portfolio/45.jpg";
+const portfolio46 = "/assets/img/portfolio/46.jpg";
 interface DataType {
     title?: string;
 }

@@ -1,7 +1,4 @@
-import { Link } from "react-router-dom";
-import logo from "/assets/img/logo.png"
-import logoLight from "/assets/img/logo-light.png"
-import MainMenuV2 from "./MainMenuV2";
+import { Link } from "@/router";
 import HeaderNewsLetter from "./HeaderNewsLetter";
 import SocialShareV3 from "../social/SocialShareV3";
 import useSidebarMenu from "../../hooks/useSidebarMenu";
@@ -9,6 +6,7 @@ import useSidebarInfo from "../../hooks/useSidebarInfo";
 import useSubMenuToggleV2 from "../../hooks/useSubMenuToggleV2";
 import useStickyMenu from "../../hooks/useStickyMenu";
 
+const logo = "/assets/img/logo.png";const logoLight = "/assets/img/logo-light.png";import MainMenuV2 from "./MainMenuV2";
 const HeaderV5 = () => {
 
     const { isOpen } = useSidebarMenu();
